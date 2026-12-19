@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PokéRogue Mini</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e2230" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <!-- LAYAR 1: TITLE SCREEN -->
+    <section id="screen-title" class="screen active">
+      <div class="title-bg">
+        <h1 class="logo-text">Poké<span>Rogue</span></h1>
+        <p class="version-text">Mini Prototype v1.0</p>
+        <div class="menu-box">
+          <button class="menu-btn active" onclick="goToStarter()">▶ New Game</button>
+          <button class="menu-btn" onclick="alert('Animasi Idle Frame Folder Aktif!')">Info</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: STARTER SELECT -->
+    <section id="screen-starter" class="screen">
+      <div class="starter-layout">
+        <!-- Detail Kiri -->
+        <div class="starter-detail">
+          <div class="dex-no">No. 0025</div>
+          <img src="assets/pikachu/00.png" alt="Pikachu" class="sprite-preview-img pikachu-anim" id="starter-sprite" />
+          <h2>Pikachu</h2>
+          <span class="type-badge electric">ELECTR</span>
+          <p class="stat-info">Ability: Static<br>Cost: 4 / 10 Pts</p>
+          <div class="move-preview">
+            <div>• Thunder Shock</div>
+            <div>• Quick Attack</div>
+            <div>• Tail Whip</div>
+            <div>• Growl</div>
+          </div>
+        </div>
+
+        <!-- Party Tengah -->
+        <div class="starter-party">
+          <div class="gen-tag">GEN I</div>
+          <div class="party-slot filled" id="party-slot-1">
+            <img src="assets/pikachu/00.png" alt="Pikachu" class="slot-img pikachu-anim" />
+          </div>
+          <div class="party-slot">?</div>
+          <div class="party-slot">?</div>
+          <div class="points-text"><span id="used-points">4</span>/10</div>
+          <button id="btn-start-run" class="action-btn" onclick="startBattleRun()">Start</button>
+        </div>
+
+        <!-- Box Kanan -->
+        <div class="starter-box">
+          <div class="box-title">Select Starter (Klik Pikachu)</div>
+          <div class="box-grid">
+            <div class="grid-cell unlocked selected" onclick="togglePikachu()">
+              <span class="cost-num">4</span>
+              <img src="assets/pikachu/00.png" alt="Pikachu" class="grid-img pikachu-anim" />
+            </div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+            <div class="grid-cell locked">?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: BATTLE ARENA -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-field">
+        <div class="top-hud">
+          <div>Wave <span id="wave-num">1</span></div>
+          <div>₽<span id="money-num">1000</span></div>
+        </div>
+
+        <!-- HUD Musuh -->
+        <div class="hud-box enemy-hud">
+          <div class="hud-top">
+            <span id="enemy-name">Wild Pokémon</span>
+            <span>Lv. <span id="enemy-lv">5</span></span>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-bar" id="enemy-hp-bar"></div>
+          </div>
+          <div class="hp-text"><span id="enemy-hp-text">30/30</span></div>
+        </div>
+
+        <!-- Sprite Musuh -->
+        <div class="platform enemy-platform">
+          <img src="assets/enemy/00.png" alt="Enemy" class="pokemon-sprite-img enemy-anim" id="enemy-sprite" />
+        </div>
+
+        <!-- Sprite Player -->
+        <div class="platform player-platform">
+          <img src="assets/pikachu/00.png" alt="Pikachu" class="pokemon-sprite-img player-flip pikachu-anim" id="player-sprite" />
+        </div>
+
+        <!-- HUD Player -->
+        <div class="hud-box player-hud">
+          <div class="hud-top">
+            <span id="player-name">Pikachu ♂</span>
+            <span>Lv. <span id="player-lv">5</span></span>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-bar" id="player-hp-bar"></div>
+          </div>
+          <div class="hp-text"><span id="player-hp-text">35/35</span></div>
+          <div class="exp-bar-wrap">
+            <div class="exp-bar" id="player-exp-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Bawah -->
+      <div class="battle-bottom">
+        <div class="dialog-box" id="battle-log">Apa yang akan Pikachu lakukan?</div>
+
+        <div class="command-grid" id="menu-main">
+          <button onclick="showMoves()">▶ Fight</button>
+          <button onclick="throwBall()">Ball</button>
+          <button onclick="alert('Hanya ada 1 Pokémon di party!')">Pokémon</button>
+          <button onclick="runAway()">Run</button>
+        </div>
+
+        <div class="command-grid hidden" id="menu-moves">
+          <button onclick="useMove(0)">Thunder Shock</button>
+          <button onclick="useMove(1)">Quick Attack</button>
+          <button onclick="useMove(2)">Tail Whip</button>
+          <button onclick="backToMain()">← Kembali</button>
+        </div>
+      </div>
+
+      <!-- Overlay Hadiah -->
+      <div id="reward-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Wave Selesai! Pilih Hadiah:</h3>
+          <div class="reward-cards">
+            <button class="reward-card" onclick="pickReward('potion')">🧪 Potion<br><small>Pulihkan 20 HP</small></button>
+            <button class="reward-card" onclick="pickReward('rarecandy')">🍬 Rare Candy<br><small>Naik 1 Level</small></button>
+            <button class="reward-card" onclick="pickReward('protein')">💪 Protein<br><small>+2 Attack Permanen</small></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
