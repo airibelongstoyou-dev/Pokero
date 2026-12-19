@@ -1,10 +1,14 @@
-const CACHE_NAME = 'pokerogue-mini-v11';
+const CACHE_NAME = 'pokerogue-mini-v12';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './game.js',
   './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable.png',
+  './screenshots/gameplay-wide.png',
   './assets/background/title.png',
   './assets/background/starter.png',
   './assets/background/battle.png',
@@ -23,14 +27,21 @@ const ASSETS = [
   './assets/skills/debuff/00.png'
 ];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).catch(() => caches.match('./index.html'));
+    })
   );
 });
